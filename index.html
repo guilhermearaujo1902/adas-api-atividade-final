@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clube da maratona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Outfit:wght@380;520;650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <p class="kicker">Atividade final</p>
+      <h1>Clube da maratona</h1>
+      <p class="lede">Uma série no palco. As outras esperam na fila até alguém apertar Começar.</p>
+    </div>
+
+    <form id="api-form" class="api-form">
+      <label for="api-url">Endereço da API</label>
+      <div class="api-row">
+        <input id="api-url" name="api" type="url" required spellcheck="false" value="http://localhost:8080">
+        <button type="submit">Conectar</button>
+      </div>
+      <p id="api-status" class="status" role="status">Procurando a API...</p>
+    </form>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section id="stage" class="stage" aria-live="polite">
+        <p class="stage-empty">Abrindo a sala...</p>
+      </section>
+
+      <section class="composer">
+        <form id="serie-form">
+          <div class="composer-head">
+            <h2 id="form-title">Nova série</h2>
+            <button type="button" id="cancelar-edicao" hidden>Cancelar</button>
+          </div>
+          <p class="composer-note">Título, gênero e quantos episódios a série tem.</p>
+
+          <label for="titulo">Título</label>
+          <input id="titulo" name="titulo" type="text" maxlength="80" required autocomplete="off" placeholder="Wandinha">
+
+          <label for="genero">Gênero</label>
+          <input id="genero" name="genero" type="text" maxlength="40" required autocomplete="off" placeholder="Suspense">
+
+          <label for="quantidadeEpisodios">Quantidade de episódios</label>
+          <input id="quantidadeEpisodios" name="quantidadeEpisodios" type="number" min="1" step="1" required placeholder="8">
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <button type="submit" data-submit>Cadastrar</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="shelf">
+      <div class="shelf-head">
+        <h2>Na fila <span id="fila-count"></span></h2>
+        <label class="filter">
+          <span>Procurar</span>
+          <input id="filtro" type="search" placeholder="Pelo título" autocomplete="off">
+        </label>
+      </div>
+      <div id="fila" class="grid"></div>
+    </section>
+
+    <section class="shelf">
+      <div class="shelf-head">
+        <h2>Créditos <span id="creditos-count"></span></h2>
+      </div>
+      <div id="creditos" class="grid"></div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
